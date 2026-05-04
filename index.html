@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praktikum 3 - Form Pendaftaran</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-wrapper">
+        <div class="form-card">
+            <div class="header">
+                <h1>Pendaftaran Mahasiswa</h1>
+                <p>Silakan lengkapi data diri Anda di bawah ini</p>
+            </div>
+
+            <form id="formPendaftaran">
+                <div class="form-section">
+                    <h3><span class="icon">👤</span> Data Pribadi</h3>
+                    <div class="input-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="nama" placeholder="Contoh: Antoni Steven" required minlength="3">
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="email" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="password" placeholder="Min. 6 karakter" required minlength="6">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>Tanggal Lahir</label>
+                            <input type="date" id="tanggal" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Jenis Kelamin</label>
+                            <div class="radio-group">
+                                <label class="radio-item">
+                                    <input type="radio" name="jk" value="Laki-laki" required> Laki-laki
+                                </label>
+                                <label class="radio-item">
+                                    <input type="radio" name="jk" value="Perempuan"> Perempuan
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span class="icon">🎓</span> Data Akademik</h3>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>NIM</label>
+                            <input type="number" id="nim" placeholder="Nomor Induk Mahasiswa" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Program Studi</label>
+                            <select id="prodi" required>
+                                <option value="">-- Pilih Prodi --</option>
+                                <option>Informatika</option>
+                                <option>Sistem Informasi</option>
+                                <option>Teknik Komputer</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Unggah Foto Profil</label>
+                        <input type="file" id="foto" class="file-input" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><span class="icon">🔍</span> Informasi Tambahan</h3>
+                    <label>Hobi yang Diminati</label>
+                    <div class="checkbox-group">
+                        <label class="check-item"><input type="checkbox" value="Membaca"> Membaca</label>
+                        <label class="check-item"><input type="checkbox" value="Olahraga"> Olahraga</label>
+                        <label class="check-item"><input type="checkbox" value="Musik"> Musik</label>
+                        <label class="check-item"><input type="checkbox" value="Coding"> Coding</label>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Alamat Lengkap</label>
+                        <textarea id="alamat" rows="3" placeholder="Masukkan alamat domisili saat ini..." required></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Daftarkan Sekarang</button>
+            </form>
+
+            <div id="preview" class="hidden">
+                <div class="preview-header">Hasil Pendaftaran</div>
+                <div id="previewContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
